@@ -77,7 +77,7 @@ int main()
         r.check (worst < 0.1f, "Anzeige zeigt den echten Kleinsignal-Frequenzgang (größte Abweichung " + fmt (worst, 3) + " dB)");
     }
 
-    // Standardwerte wie kHs (Lowpass 440 Hz, Q 0,71, Drive 0 dB): 1 kHz bei -18 dBFS etwa -14 dB, sauber
+    // Standardwerte wie die Referenz (Lowpass 440 Hz, Q 0,71, Drive 0 dB): 1 kHz bei -18 dBFS etwa -14 dB, sauber
     {
         const NonlinearFilterDsp::Settings s;
         const float level = juce::Decibels::decibelsToGain (-18.0f);
@@ -86,7 +86,7 @@ int main()
         auto x = sine (200.0, 1.0, sr, level);
         dsp.process (x, s);
         const auto h3 = toDb (magnitudeAt (x, 600.0, sr, 0, 24000, 24000) / magnitudeAt (x, 200.0, sr, 0, 24000, 24000));
-        r.check (near (tone, -14.3f, 1.0f) && h3 < -60.0f, "Standardwerte, -18 dBFS: 1 kHz " + fmt (tone, 1) + " dB (kHs -14,4), Klirr 3. Oberton bei 200 Hz " + fmt (h3, 1) + " dB");
+        r.check (near (tone, -14.3f, 1.0f) && h3 < -60.0f, "Standardwerte, -18 dBFS: 1 kHz " + fmt (tone, 1) + " dB (Referenz -14,4), Klirr 3. Oberton bei 200 Hz " + fmt (h3, 1) + " dB");
     }
 
     // Mode: bei kleinen Pegeln alle gleich; laut: Clean bleibt sauber, Hard kantiger als Soft, Asymmetric gerade Obertöne
